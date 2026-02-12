@@ -1,7 +1,9 @@
 import { RiotAPITypes, DDragon } from "../../src";
-import fetch from "node-fetch";
+import { fetch } from "bun";
 
-jest.mock("node-fetch");
+jest.mock("bun", () => ({
+  fetch: jest.fn(),
+}));
 
 describe("DDragon", () => {
   beforeEach(() => {

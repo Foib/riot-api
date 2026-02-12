@@ -1,5 +1,5 @@
-import fetch from "node-fetch";
 import { RiotAPITypes } from "./index";
+import { fetch } from "bun";
 
 export class DDragon {
   readonly locale: RiotAPITypes.DDragon.LOCALE =
