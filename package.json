@@ -1,7 +1,7 @@
 {
-  "name": "@fightmegg/riot-api",
+  "name": "@foib/riot-api",
   "version": "1.0.0",
-  "description": "Client for for interactacting with Riot Games API",
+  "description": "Client for for interactacting with Riot Games API. Fork of @fightmegg/riot-api",
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
   "types": "dist/esm/index.d.ts",
@@ -15,7 +15,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/fightmegg/riot-api.git"
+    "url": "git+https://github.com/foib/riot-api.git"
   },
   "keywords": [
     "riot",
@@ -23,12 +23,12 @@
     "riot games",
     "league of legends"
   ],
-  "author": "Ollie Jennings <ollie@fightme.gg>",
+  "author": "Ollie Jennings <ollie@fightme.gg>, Fynn Budde <buddefynn@gmail.com>",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/fightmegg/riot-api/issues"
+    "url": "https://github.com/foib/riot-api/issues"
   },
-  "homepage": "https://github.com/fightmegg/riot-api#readme",
+  "homepage": "https://github.com/foib/riot-api#readme",
   "dependencies": {
     "@fightmegg/riot-rate-limiter": "^0.0.23",
     "bun": "^1.3.9",
