@@ -1,9 +1,4 @@
 import { RiotAPITypes, DDragon } from "../../src";
-import { fetch } from "bun";
-
-jest.mock("bun", () => ({
-  fetch: jest.fn(),
-}));
 
 describe("DDragon", () => {
   beforeEach(() => {
@@ -21,7 +16,7 @@ describe("DDragon", () => {
     test("should set defaults when initalized", () => {
       const ddragon = new DDragon();
 
-      expect(ddragon.defaultRealm).toEqual(RiotAPITypes.DDragon.REALM.EUW);
+      expect(ddragon.defaultRealm).toEqual(RiotAPITypes.DDragon.REALM.euw);
       expect(ddragon.host).toEqual("https://ddragon.leagueoflegends.com");
       expect(ddragon.locale).toEqual(RiotAPITypes.DDragon.LOCALE.en_GB);
     });
@@ -131,7 +126,7 @@ describe("DDragon", () => {
       ["/realms/euw.json", undefined, { type: "euw" }],
       [
         "/realms/br.json",
-        { realm: RiotAPITypes.DDragon.REALM.BR },
+        { realm: RiotAPITypes.DDragon.REALM.br },
         { type: "br" },
       ],
     ])("should call request with %s", async (url, args, resp) => {

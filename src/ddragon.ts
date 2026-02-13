@@ -1,11 +1,10 @@
 import { RiotAPITypes } from "./index";
-import { fetch } from "bun";
 
 export class DDragon {
-  readonly locale: RiotAPITypes.DDragon.LOCALE =
+  readonly locale: keyof typeof RiotAPITypes.DDragon.LOCALE =
     RiotAPITypes.DDragon.LOCALE.en_GB;
-  readonly defaultRealm: RiotAPITypes.DDragon.REALM =
-    RiotAPITypes.DDragon.REALM.EUW;
+  readonly defaultRealm: keyof typeof RiotAPITypes.DDragon.REALM =
+    RiotAPITypes.DDragon.REALM.euw;
 
   readonly host: string = "https://ddragon.leagueoflegends.com";
 
@@ -37,7 +36,7 @@ export class DDragon {
         locale = this.locale,
         version,
       }: {
-        locale?: RiotAPITypes.DDragon.LOCALE;
+        locale?: keyof typeof RiotAPITypes.DDragon.LOCALE;
         version?: string;
       } = {}): Promise<RiotAPITypes.DDragon.DDragonChampionListDTO> => {
         const v = version || (await this.versions.latest());
@@ -48,7 +47,7 @@ export class DDragon {
         version,
         championName,
       }: {
-        locale?: RiotAPITypes.DDragon.LOCALE;
+        locale?: keyof typeof RiotAPITypes.DDragon.LOCALE;
         version?: string;
         championName: string;
       }): Promise<RiotAPITypes.DDragon.DDragonChampionDTO> => {
@@ -64,7 +63,7 @@ export class DDragon {
   async realm({
     realm = this.defaultRealm,
   }: {
-    realm?: RiotAPITypes.DDragon.REALM;
+    realm?: keyof typeof RiotAPITypes.DDragon.REALM;
   } = {}): Promise<RiotAPITypes.DDragon.DDragonRealmsDTO> {
     return await this.request(`/realms/${realm}.json`);
   }
@@ -73,7 +72,7 @@ export class DDragon {
     locale = this.locale,
     version,
   }: {
-    locale?: RiotAPITypes.DDragon.LOCALE;
+    locale?: keyof typeof RiotAPITypes.DDragon.LOCALE;
     version?: string;
   } = {}): Promise<RiotAPITypes.DDragon.DDragonItemWrapperDTO> {
     const v = version || (await this.versions.latest());
@@ -84,7 +83,7 @@ export class DDragon {
     locale = this.locale,
     version,
   }: {
-    locale?: RiotAPITypes.DDragon.LOCALE;
+    locale?: keyof typeof RiotAPITypes.DDragon.LOCALE;
     version?: string;
   } = {}): Promise<RiotAPITypes.DDragon.DDragonRunesReforgedDTO[]> {
     const v = version || (await this.versions.latest());
@@ -95,7 +94,7 @@ export class DDragon {
     locale = this.locale,
     version,
   }: {
-    locale?: RiotAPITypes.DDragon.LOCALE;
+    locale?: keyof typeof RiotAPITypes.DDragon.LOCALE;
     version?: string;
   } = {}): Promise<RiotAPITypes.DDragon.DDragonSummonerSpellDTO> {
     const v = version || (await this.versions.latest());
@@ -106,7 +105,7 @@ export class DDragon {
     locale = this.locale,
     version,
   }: {
-    locale?: RiotAPITypes.DDragon.LOCALE;
+    locale?: keyof typeof RiotAPITypes.DDragon.LOCALE;
     version?: string;
   } = {}): Promise<RiotAPITypes.DDragon.DDragonProfileIconDTO> {
     const v = version || (await this.versions.latest());
@@ -117,7 +116,7 @@ export class DDragon {
     locale = this.locale,
     version,
   }: {
-    locale?: RiotAPITypes.DDragon.LOCALE;
+    locale?: keyof typeof RiotAPITypes.DDragon.LOCALE;
     version?: string;
   } = {}): Promise<RiotAPITypes.DDragon.DDragonMapDTO> {
     const v = version || (await this.versions.latest());

@@ -385,9 +385,9 @@ export class RiotAPI {
         division,
       }: {
         region: RiotAPITypes.LoLRegion;
-        queue: RiotAPITypes.QUEUE;
-        tier: RiotAPITypes.TIER;
-        division: RiotAPITypes.DIVISION;
+        queue: keyof typeof RiotAPITypes.QUEUE;
+        tier: keyof typeof RiotAPITypes.TIER;
+        division: keyof typeof RiotAPITypes.DIVISION;
       }): Promise<RiotAPITypes.League.LeagueEntryDTO[]> =>
         this.request(
           region,
@@ -407,7 +407,7 @@ export class RiotAPI {
         queue,
       }: {
         region: RiotAPITypes.LoLRegion;
-        queue: RiotAPITypes.QUEUE;
+        queue: keyof typeof RiotAPITypes.QUEUE;
       }): Promise<RiotAPITypes.League.LeagueListDTO> =>
         this.request(
           region,
@@ -439,9 +439,9 @@ export class RiotAPI {
         division,
       }: {
         region: RiotAPITypes.LoLRegion;
-        queue: RiotAPITypes.QUEUE;
-        tier: RiotAPITypes.TIER;
-        division: RiotAPITypes.DIVISION;
+        queue: keyof typeof RiotAPITypes.QUEUE;
+        tier: keyof typeof RiotAPITypes.TIER;
+        division: keyof typeof RiotAPITypes.DIVISION;
       }): Promise<RiotAPITypes.League.LeagueEntryDTO[]> =>
         this.request(
           region,
@@ -456,7 +456,7 @@ export class RiotAPI {
         queue,
       }: {
         region: RiotAPITypes.LoLRegion;
-        queue: RiotAPITypes.QUEUE;
+        queue: keyof typeof RiotAPITypes.QUEUE;
       }): Promise<RiotAPITypes.League.LeagueListDTO> =>
         this.request(
           region,
@@ -486,7 +486,7 @@ export class RiotAPI {
         queue,
       }: {
         region: RiotAPITypes.LoLRegion;
-        queue: RiotAPITypes.QUEUE;
+        queue: keyof typeof RiotAPITypes.QUEUE;
       }): Promise<RiotAPITypes.League.LeagueListDTO> =>
         this.request(
           region,
@@ -714,7 +714,7 @@ export class RiotAPI {
         puuid: string;
         params?: {
           queue?: number;
-          type?: RiotAPITypes.MatchV5.MatchType;
+          type?: keyof typeof RiotAPITypes.MatchV5.MatchType;
           start?: number;
           count?: number;
           startTime?: number;
@@ -927,8 +927,8 @@ export class RiotAPI {
         params,
       }: {
         region: RiotAPITypes.LoLRegion;
-        tier: RiotAPITypes.TFT_TIER;
-        division: RiotAPITypes.DIVISION;
+        tier: keyof typeof RiotAPITypes.TFT_TIER;
+        division: keyof typeof RiotAPITypes.DIVISION;
         params?: {
           page?: number;
         };
@@ -1349,7 +1349,7 @@ export class RiotAPI {
         queue,
       }: {
         cluster: RiotAPITypes.VALCluster;
-        queue: RiotAPITypes.VAL_QUEUE;
+        queue: keyof typeof RiotAPITypes.VAL_QUEUE;
       }): Promise<RiotAPITypes.ValMatch.RecentMatchesDTO> =>
         this.request(
           cluster,

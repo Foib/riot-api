@@ -52,51 +52,51 @@ export namespace RiotAPITypes {
     headers?: { [key: string]: string };
   }
 
-  export enum QUEUE {
-    RANKED_SOLO_5x5 = "RANKED_SOLO_5x5",
-    RANKED_TFT = "RANKED_TFT",
-    RANKED_FLEX_SR = "RANKED_FLEX_SR",
-    RANKED_FLEX_TT = "RANKED_FLEX_TT",
-  }
+  export const QUEUE = {
+    RANKED_SOLO_5x5: "RANKED_SOLO_5x5",
+    RANKED_TFT: "RANKED_TFT",
+    RANKED_FLEX_SR: "RANKED_FLEX_SR",
+    RANKED_FLEX_TT: "RANKED_FLEX_TT",
+  } as const;
 
-  export enum TIER {
-    CHALLENGER = "CHALLENGER",
-    GRANDMASTER = "GRANDMASTER",
-    MASTER = "MASTER",
-    DIAMOND = "DIAMOND",
-    EMERALD = "EMERALD",
-    PLATINUM = "PLATINUM",
-    GOLD = "GOLD",
-    SILVER = "SILVER",
-    BRONZE = "BRONZE",
-    IRON = "IRON",
-  }
+  export const TIER = {
+    CHALLENGER: "CHALLENGER",
+    GRANDMASTER: "GRANDMASTER",
+    MASTER: "MASTER",
+    DIAMOND: "DIAMOND",
+    EMERALD: "EMERALD",
+    PLATINUM: "PLATINUM",
+    GOLD: "GOLD",
+    SILVER: "SILVER",
+    BRONZE: "BRONZE",
+    IRON: "IRON",
+  } as const;
 
-  export enum TFT_TIER {
-    DIAMOND = "DIAMOND",
-    PLATINUM = "PLATINUM",
-    GOLD = "GOLD",
-    SILVER = "SILVER",
-    BRONZE = "BRONZE",
-    IRON = "IRON",
-  }
+  export const TFT_TIER = {
+    DIAMOND: "DIAMOND",
+    PLATINUM: "PLATINUM",
+    GOLD: "GOLD",
+    SILVER: "SILVER",
+    BRONZE: "BRONZE",
+    IRON: "IRON",
+  } as const;
 
-  export enum DIVISION {
-    I = "I",
-    II = "II",
-    III = "III",
-    IV = "IV",
-  }
+  export const DIVISION = {
+    I: "I",
+    II: "II",
+    III: "III",
+    IV: "IV",
+  } as const;
 
-  export enum VAL_QUEUE {
-    COMPETITIVE = "competitive",
-    UNRATED = "unrated",
-    SPIKERUSH = "spikerush",
-    TOURNAMENTMODE = "tournamentmode",
-    DEATHMATCH = "deathmatch",
-    ONEFA = "onefa",
-    GGTEAM = "ggteam",
-  }
+  export const VAL_QUEUE = {
+    COMPETITIVE: "competitive",
+    UNRATED: "unrated",
+    SPIKERUSH: "spikerush",
+    TOURNAMENTMODE: "tournamentmode",
+    DEATHMATCH: "deathmatch",
+    ONEFA: "onefa",
+    GGTEAM: "ggteam",
+  } as const;
 
   export type VALCluster =
     | PlatformId.AP
@@ -445,28 +445,28 @@ export namespace RiotAPITypes {
   }
 
   export namespace LolChallenges {
-    export enum lolChallengeState {
-      DISABLED = "DISABLED", // Not visible and not calculated
-      HIDDEN = "HIDDEN", // visible but calculated
-      ENABLED = "ENABLED", // visible and calculated
-      ARCHIVED = "ARCHIVED", // visible, but not calculated
-    }
+    export const lolChallengeState = {
+      DISABLED: "DISABLED", // Not visible and not calculated
+      HIDDEN: "HIDDEN", // visible but calculated
+      ENABLED: "ENABLED", // visible and calculated
+      ARCHIVED: "ARCHIVED", // visible, but not calculated
+    } as const;
 
-    export enum lolChallengeTracking {
-      LIFETIME = "LIFETIME", // stats are incremented without reset
-      SEASON = "SEASON", // stats are accumulated by season and reset at the beginning of new season
-    }
+    export const lolChallengeTracking = {
+      LIFETIME: "LIFETIME", // stats are incremented without reset
+      SEASON: "SEASON", // stats are accumulated by season and reset at the beginning of new season
+    } as const;
 
-    export enum lolChallengeCategory {
-      VETERANCY = "VETERANCY",
-      IMAGINATION = "IMAGINATION",
-      COLLECTION = "COLLECTION",
-      EXPERTISE = "EXPERTISE",
-      TEAMWORK = "TEAMWORK",
-    }
+    export const lolChallengeCategory = {
+      VETERANCY: "VETERANCY",
+      IMAGINATION: "IMAGINATION",
+      COLLECTION: "COLLECTION",
+      EXPERTISE: "EXPERTISE",
+      TEAMWORK: "TEAMWORK",
+    } as const;
 
     export interface ChallengePoints {
-      level: TIER;
+      level: keyof typeof TIER;
       current: number;
       max: number;
       percentile: number;
@@ -475,7 +475,7 @@ export namespace RiotAPITypes {
     export interface ChallengeInfo {
       challengeId: number;
       percentile: number;
-      level: TIER;
+      level: keyof typeof TIER;
       value: number;
       achievedTime: number;
     }
@@ -491,15 +491,15 @@ export namespace RiotAPITypes {
     export interface ChallengeConfigInfoDTO {
       id: number;
       localizedNames: Record<string, Record<string, string>>;
-      state: lolChallengeState;
-      tracking: lolChallengeTracking;
+      state: keyof typeof lolChallengeState;
+      tracking: keyof typeof lolChallengeTracking;
       startTimestamp: number;
       endTimestamp: number;
       leaderboard: boolean;
       thresholds: Record<string, number>;
     }
 
-    export type ChallengePercentiles = Record<TIER, number>;
+    export type ChallengePercentiles = Record<keyof typeof TIER, number>;
 
     export type ChallengePercentilesMap = Record<number, ChallengePercentiles>;
 
@@ -511,7 +511,10 @@ export namespace RiotAPITypes {
 
     export interface PlayerInfoDTO {
       totalPoints: ChallengePoints;
-      categoryPoints: Record<lolChallengeCategory, ChallengePoints>;
+      categoryPoints: Record<
+        keyof typeof lolChallengeCategory,
+        ChallengePoints
+      >;
       challenges: ChallengeInfo[];
       preferences: PlayerClientPreferences;
     }
@@ -628,12 +631,12 @@ export namespace RiotAPITypes {
   }
 
   export namespace MatchV5 {
-    export enum MatchType {
-      Ranked = "ranked",
-      Normal = "normal",
-      Tourney = "tourney",
-      Tutorial = "tutorial",
-    }
+    export const MatchType = {
+      Ranked: "ranked",
+      Normal: "normal",
+      Tourney: "tourney",
+      Tutorial: "tutorial",
+    } as const;
 
     export interface StatPerksDTO {
       defense: number;
@@ -1239,13 +1242,14 @@ export namespace RiotAPITypes {
   }
 
   export namespace TftLeague {
-    export enum RatedTier {
-      ORANGE = "ORANGE",
-      PURPLE = "PURPLE",
-      BLUE = "BLUE",
-      GREEN = "GREEN",
-      GRAY = "GRAY",
-    }
+    export const RatedTier = {
+      ORANGE: "ORANGE",
+      PURPLE: "PURPLE",
+      BLUE: "BLUE",
+      GREEN: "GREEN",
+      GRAY: "GRAY",
+    } as const;
+
     export interface LeagueListDTO {
       leagueId: string;
       entries: TftLeague.LeagueItemDTO[];
@@ -1282,7 +1286,7 @@ export namespace RiotAPITypes {
       /** Player's encrypted summonerId. */
       summonerId: string;
       queueType: string;
-      ratedTier?: RatedTier;
+      ratedTier?: keyof typeof RatedTier;
       ratedRating?: number;
       tier?: string;
       rank?: string;
@@ -1300,7 +1304,7 @@ export namespace RiotAPITypes {
 
     export interface TopRatedLadderEntryDTO {
       summonerId: string;
-      ratedTier: RatedTier;
+      ratedTier: keyof typeof RatedTier;
       ratedRating: number;
       wins: number; // first placement
       previousUpdateLadderPosition: number;
@@ -1437,38 +1441,38 @@ export namespace RiotAPITypes {
   }
 
   export namespace TournamentV5 {
-    export enum REGION {
-      BR = "BR",
-      EUNE = "EUNE",
-      EUW = "EUW",
-      JP = "JP",
-      LAN = "LAN",
-      LAS = "LAS",
-      NA = "NA",
-      OCE = "OCE",
-      PBE = "PBE",
-      RU = "RU",
-      TR = "TR",
-      KR = "KR",
-    }
+    export const REGION = {
+      BR: "BR",
+      EUNE: "EUNE",
+      EUW: "EUW",
+      JP: "JP",
+      LAN: "LAN",
+      LAS: "LAS",
+      NA: "NA",
+      OCE: "OCE",
+      PBE: "PBE",
+      RU: "RU",
+      TR: "TR",
+      KR: "KR",
+    } as const;
 
-    export enum PICKTYPE {
-      BLIND_PICK = "BLIND_PICK",
-      DRAFT_MODE = "DRAFT_MODE",
-      ALL_RANDOM = "ALL_RANDOM",
-      TOURNAMENT_DRAFT = "TOURNAMENT_DRAFT",
-    }
+    export const PICKTYPE = {
+      BLIND_PICK: "BLIND_PICK",
+      DRAFT_MODE: "DRAFT_MODE",
+      ALL_RANDOM: "ALL_RANDOM",
+      TOURNAMENT_DRAFT: "TOURNAMENT_DRAFT",
+    } as const;
 
-    export enum MAPTYPE {
-      SUMMONERS_RIFT = "SUMMONERS_RIFT",
-      HOWLING_ABYSS = "HOWLING_ABYSS",
-    }
+    export const MAPTYPE = {
+      SUMMONERS_RIFT: "SUMMONERS_RIFT",
+      HOWLING_ABYSS: "HOWLING_ABYSS",
+    } as const;
 
-    export enum SPECTATORTYPE {
-      NONE = "NONE",
-      LOBBYONLY = "LOBBYONLY",
-      ALL = "ALL",
-    }
+    export const SPECTATORTYPE = {
+      NONE: "NONE",
+      LOBBYONLY: "LOBBYONLY",
+      ALL: "ALL",
+    } as const;
 
     export interface TournamentCodeParametersV5DTO {
       /** Optional list of encrypted puuids in order to validate the players eligible to join the lobby. NOTE: We currently do not enforce participants at the team level, but rather the aggregate of teamOne and teamTwo. We may add the ability to enforce at the team level in the future. */
@@ -1479,13 +1483,13 @@ export namespace RiotAPITypes {
       teamSize: number;
       /** The pick type of the game.
            (Legal values:  BLIND_PICK,  DRAFT_MODE,  ALL_RANDOM,  TOURNAMENT_DRAFT) */
-      pickType: PICKTYPE;
+      pickType: keyof typeof PICKTYPE;
       /** The map type of the game.
            (Legal values:  SUMMONERS_RIFT,  TWISTED_TREELINE,  HOWLING_ABYSS) */
-      mapType: MAPTYPE;
+      mapType: keyof typeof MAPTYPE;
       /** The spectator type of the game.
            (Legal values:  NONE,  LOBBYONLY,  ALL) */
-      spectatorType: SPECTATORTYPE;
+      spectatorType: keyof typeof SPECTATORTYPE;
       /** Checks if allowed participants are enough to make full teams */
       enoughPlayers: boolean;
     }
@@ -1493,7 +1497,7 @@ export namespace RiotAPITypes {
     export interface ProviderRegistrationParametersV5DTO {
       /** The region in which the provider will be running tournaments.
            (Legal values:  BR,  EUNE,  EUW,  JP,  LAN,  LAS,  NA,  OCE,  PBE,  RU,  TR, KR) */
-      region: REGION;
+      region: keyof typeof REGION;
       /** The provider's callback URL to which tournament game results in this region should be posted. The URL must be well-formed, use the http or https protocol, and use the default port for the protocol (http URLs must use port 80, https URLs must use port 443). */
       url: string;
     }
@@ -1509,7 +1513,7 @@ export namespace RiotAPITypes {
       /** The tournament code. */
       code: string;
       /** The spectator mode for the tournament code game. */
-      spectators: string;
+      spectators: keyof typeof SPECTATORTYPE;
       /** The lobby name for the tournament code game. */
       lobbyName: string;
       /** The metadata for tournament code. */
@@ -1528,7 +1532,7 @@ export namespace RiotAPITypes {
       id: number;
       /** The tournament code's region.
            (Legal values:  BR,  EUNE,  EUW,  JP,  LAN,  LAS,  NA,  OCE,  PBE,  RU,  TR, KR) */
-      region: REGION;
+      region: keyof typeof REGION;
       /** The game map for the tournament code game */
       map: string;
       /** The puuids of the participants (Encrypted) */
@@ -1540,13 +1544,13 @@ export namespace RiotAPITypes {
       allowedParticipants?: string[] | null;
       /** The pick type
            (Legal values:  BLIND_PICK,  DRAFT_MODE,  ALL_RANDOM,  TOURNAMENT_DRAFT) */
-      pickType: PICKTYPE;
+      pickType: keyof typeof PICKTYPE;
       /** The map type
            (Legal values:  SUMMONERS_RIFT,  HOWLING_ABYSS) */
-      mapType: MAPTYPE;
+      mapType: keyof typeof MAPTYPE;
       /** The spectator type
            (Legal values:  NONE,  LOBBYONLY,  ALL) */
-      spectatorType: SPECTATORTYPE;
+      spectatorType: keyof typeof SPECTATORTYPE;
     }
 
     export interface LobbyEventV5DTOWrapper {
@@ -1851,50 +1855,50 @@ export namespace RiotAPITypes {
   }
 
   export namespace DDragon {
-    export enum REALM {
-      NA = "na",
-      EUW = "euw",
-      EUNE = "eune",
-      BR = "br",
-      JP = "jp",
-      KR = "kr",
-      OCE = "oce",
-      LAN = "lan",
-      LAS = "las",
-      RU = "ru",
-      TR = "tr",
-    }
+    export const REALM = {
+      na: "na",
+      euw: "euw",
+      eune: "eune",
+      br: "br",
+      jp: "jp",
+      kr: "kr",
+      oce: "oce",
+      lan: "lan",
+      las: "las",
+      ru: "ru",
+      tr: "tr",
+    } as const;
 
-    export enum LOCALE {
-      cs_CZ = "cs_CZ", // Czech (Czech Republic)
-      el_GR = "el_GR", // Greek (Greece)
-      pl_PL = "pl_PL", // Polish (Poland)
-      ro_RO = "ro_RO", // Romanian (Romania)
-      hu_HU = "hu_HU", // Hungarian (Hungary)
-      en_GB = "en_GB", // English (United Kingdom)
-      de_DE = "de_DE", // German (Germany)
-      es_ES = "es_ES", // Spanish (Spain)
-      it_IT = "it_IT", // Italian (Italy)
-      fr_FR = "fr_FR", // French (France)
-      ja_JP = "ja_JP", // Japanese (Japan)
-      ko_KR = "ko_KR", // Korean (Korea)
-      es_MX = "es_MX", // Spanish (Mexico)
-      es_AR = "es_AR", // Spanish (Argentina)
-      pt_BR = "pt_BR", // Portuguese (Brazil)
-      en_US = "en_US", // English (United States)
-      en_AU = "en_AU", // English (Australia)
-      ru_RU = "ru_RU", // Russian (Russia)
-      tr_TR = "tr_TR", // Turkish (Turkey)
-      ms_MY = "ms_MY", // Malay (Malaysia)
-      en_PH = "en_PH", // English (Republic of the Philippines)
-      en_SG = "en_SG", // English (Singapore)
-      th_TH = "th_TH", // Thai (Thailand)
-      vi_VN = "vi_VN", // Vietnamese (Viet Nam)
-      id_ID = "id_ID", // Indonesian (Indonesia)
-      zh_MY = "zh_MY", // Chinese (Malaysia)
-      zh_CN = "zh_CN", // Chinese (China)
-      zh_TW = "zh_TW", // Chinese (Taiwan)
-    }
+    export const LOCALE = {
+      cs_CZ: "cs_CZ", // Czech (Czech Republic)
+      el_GR: "el_GR", // Greek (Greece)
+      pl_PL: "pl_PL", // Polish (Poland)
+      ro_RO: "ro_RO", // Romanian (Romania)
+      hu_HU: "hu_HU", // Hungarian (Hungary)
+      en_GB: "en_GB", // English (United Kingdom)
+      de_DE: "de_DE", // German (Germany)
+      es_ES: "es_ES", // Spanish (Spain)
+      it_IT: "it_IT", // Italian (Italy)
+      fr_FR: "fr_FR", // French (France)
+      ja_JP: "ja_JP", // Japanese (Japan)
+      ko_KR: "ko_KR", // Korean (Korea)
+      es_MX: "es_MX", // Spanish (Mexico)
+      es_AR: "es_AR", // Spanish (Argentina)
+      pt_BR: "pt_BR", // Portuguese (Brazil)
+      en_US: "en_US", // English (United States)
+      en_AU: "en_AU", // English (Australia)
+      ru_RU: "ru_RU", // Russian (Russia)
+      tr_TR: "tr_TR", // Turkish (Turkey)
+      ms_MY: "ms_MY", // Malay (Malaysia)
+      en_PH: "en_PH", // English (Republic of the Philippines)
+      en_SG: "en_SG", // English (Singapore)
+      th_TH: "th_TH", // Thai (Thailand)
+      vi_VN: "vi_VN", // Vietnamese (Viet Nam)
+      id_ID: "id_ID", // Indonesian (Indonesia)
+      zh_MY: "zh_MY", // Chinese (Malaysia)
+      zh_CN: "zh_CN", // Chinese (China)
+      zh_TW: "zh_TW", // Chinese (Taiwan)
+    } as const;
 
     interface DDragonWrapper {
       type: string;
